@@ -20,6 +20,7 @@
 		<!-- Lombok 1.18.12 (géré par Boot 2.2.6) ne fonctionne pas sur JDK >= 16 -->
 		<lombok.version>1.18.30</lombok.version>
 		<jjwt.version>0.7.0</jjwt.version>
+		<springdoc.version>1.5.13</springdoc.version>
 	</properties>
 
 	<dependencies>
@@ -57,14 +58,9 @@
 			<optional>true</optional>
 		</dependency>
 		<dependency>
-			<groupId>io.springfox</groupId>
-			<artifactId>springfox-swagger2</artifactId>
-			<version>2.9.2</version>
-		</dependency>
-		<dependency>
-			<groupId>io.springfox</groupId>
-			<artifactId>springfox-swagger-ui</artifactId>
-			<version>2.9.2</version>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-ui</artifactId>
+			<version>${springdoc.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

@@ -1,25 +1,32 @@
 package org.formation;
 
+import org.springdoc.core.GroupedOpenApi;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import springfox.documentation.builders.PathSelectors;
-import springfox.documentation.builders.RequestHandlerSelectors;
-import springfox.documentation.spi.DocumentationType;
-import springfox.documentation.spring.web.plugins.Docket;
-import springfox.documentation.swagger2.annotations.EnableSwagger2;
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
 
+/**
+ * Documentation OpenAPI 3 (springdoc) :
+ * <ul>
+ * <li>UI : /swagger-ui.html</li>
+ * <li>JSON : /v3/api-docs</li>
+ * </ul>
+ */
 @Configuration
-@EnableSwagger2
 public class SwaggerConfig {
 
 	@Bean
-	public Docket swaggerApi() {
-		return new Docket(DocumentationType.SWAGGER_2)
-				.groupName("Product Service API")
-				.select()
-				.apis(RequestHandlerSelectors.basePackage("org.formation.controller.rest"))
-				.paths(PathSelectors.any())
+	public OpenAPI productServiceOpenAPI() {
+		return new OpenAPI().info(new Info().title("Product Service API").version("0.0.1-SNAPSHOT"));
+	}
+
+	@Bean
+	public GroupedOpenApi swaggerApi() {
+		return GroupedOpenApi.builder()
+				.group("product-service-api")
+				.packagesToScan("org.formation.controller.rest")
 				.build();
 	}
 }

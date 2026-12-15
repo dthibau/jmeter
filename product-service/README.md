@@ -24,7 +24,7 @@ JDK 8 minimum. Le pom fixe `lombok.version` à 1.18.30 pour compiler avec un JDK
 ## Points d'entrée
 
 - IHM Web : http://localhost:8080/ (login : `clovis` / `secret`, cf. `users.csv`)
-- Swagger : http://localhost:8080/swagger-ui.html
+- Swagger UI : http://localhost:8080/swagger-ui.html (OpenAPI 3 : `/v3/api-docs/product-service-api`)
 - API :
   - `POST /api/authenticate?login=clovis&password=secret` → `{"id_token": "..."}` (+ en-tête `Authorization`)
   - `GET /api/produits`, `GET /api/produits/fournisseur/{id}`, `POST /api/produits`
