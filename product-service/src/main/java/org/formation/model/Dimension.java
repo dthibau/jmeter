@@ -1,0 +1,21 @@
+package org.formation.model;
+
+import javax.persistence.Embeddable;
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Embeddable
+@Getter
+@Setter
+public class Dimension {
+
+	private float hauteur;
+	private float longueur;
+	private float largeur;
+
+	@Override
+	public String toString() {
+		return largeur + " x " + longueur + " x " + hauteur;
+	}
+}
