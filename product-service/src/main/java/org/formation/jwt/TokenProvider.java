@@ -17,18 +17,21 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.stereotype.Component;
 
+import javax.crypto.SecretKey;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.MalformedJwtException;
-import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.SignatureException;
 import io.jsonwebtoken.UnsupportedJwtException;
+import io.jsonwebtoken.io.Decoders;
+import io.jsonwebtoken.security.Keys;
+import io.jsonwebtoken.security.SecurityException;
 import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Création et validation des jetons JWT (bibliothèque jjwt 0.7.0).
+ * Création et validation des jetons JWT (bibliothèque jjwt 0.12).
  */
 @Component
 public class TokenProvider {
@@ -54,12 +57,15 @@ public class TokenProvider {
 	@Setter
 	private String remeberMe;
 
+	private SecretKey key;
+
 	private long tokenValidityInMilliseconds;
 
 	private long tokenValidityInMillisecondsForRememberMe;
 
 	@PostConstruct
 	public void init() {
+		this.key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secretKey));
 		this.tokenValidityInMilliseconds = 1000 * Integer.parseInt(validity);
 		this.tokenValidityInMillisecondsForRememberMe = 1000 * Integer.parseInt(remeberMe);
 	}
@@ -78,18 +84,19 @@ public class TokenProvider {
 		}
 
 		return Jwts.builder()
-				.setSubject(authentication.getName())
+				.subject(authentication.getName())
 				.claim(AUTHORITIES_KEY, authorities)
-				.signWith(SignatureAlgorithm.HS512, secretKey)
-				.setExpiration(validity)
+				.signWith(key, Jwts.SIG.HS512)
+				.expiration(validity)
 				.compact();
 	}
 
 	public Authentication getAuthentication(String token) {
 		Claims claims = Jwts.parser()
-				.setSigningKey(secretKey)
-				.parseClaimsJws(token)
-				.getBody();
+				.verifyWith(key)
+				.build()
+				.parseSignedClaims(token)
+				.getPayload();
 
 		Collection<? extends GrantedAuthority> authorities = Arrays
 				.stream(claims.get(AUTHORITIES_KEY).toString().split(","))
@@ -103,9 +110,9 @@ public class TokenProvider {
 
 	public boolean validateToken(String authToken) {
 		try {
-			Jwts.parser().setSigningKey(secretKey).parseClaimsJws(authToken);
+			Jwts.parser().verifyWith(key).build().parseSignedClaims(authToken);
 			return true;
-		} catch (SignatureException e) {
+		} catch (SecurityException e) {
 			log.info("Invalid JWT signature.");
 			log.trace("Invalid JWT signature trace: {}", e);
 		} catch (MalformedJwtException e) {

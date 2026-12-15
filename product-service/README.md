@@ -32,3 +32,6 @@ JDK 8 minimum (testé avec JDK 21).
   - `GET /api/fournisseurs/{reference}`, `POST /api/fournisseurs`
   - Appels authentifiés : en-tête `Authorization: Bearer <id_token>`
 - Actuator : http://localhost:8080/actuator
+
+La clé de signature des JWT (`appli.secretKey`, Base64, au moins 512 bits) peut être
+surchargée, par exemple avec la variable d'environnement `APPLI_SECRETKEY`.

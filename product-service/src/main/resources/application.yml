@@ -3,7 +3,8 @@ spring:
     show-sql: false
     
 appli:
-  secretKey: secret
+  # Clé HMAC encodée en Base64, au moins 512 bits pour HS512
+  secretKey: 6u8kB16O96DrmF3XLBbL+bWj84gBVau/JYJAPfZd137QPiCvY01k/hblQKUt98usDW7asrWyAxxCeQcbyuhJow==
   validity: 1000
   rememberMe: 1000
   
