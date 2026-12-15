@@ -1,6 +1,6 @@
 # product-service (projet fil rouge)
 
-Application Spring Boot (2.2.6) / H2 : API REST de gestion de produits et de fournisseurs,
+Application Spring Boot (2.7) / H2 : API REST de gestion de produits et de fournisseurs,
 avec une IHM Web Thymeleaf. Les sources ont été reconstituées à partir des jars utilisés
 dans les TPs (`TPs/*/product-service.jar`).
 
@@ -19,7 +19,7 @@ mvn package
 java -jar target/product-service.jar
 ```
 
-JDK 8 minimum. Le pom fixe `lombok.version` à 1.18.30 pour compiler avec un JDK récent (17, 21).
+JDK 8 minimum (testé avec JDK 21).
 
 ## Points d'entrée
 
