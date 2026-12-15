@@ -1,7 +1,7 @@
 package org.formation.controller.mvc;
 
-import javax.persistence.EntityNotFoundException;
-import javax.validation.Valid;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.Valid;
 
 import org.formation.model.Fournisseur;
 import org.formation.model.FournisseurRepository;
@@ -20,7 +20,7 @@ public class FournisseurController {
 	@Autowired
 	FournisseurRepository fournisseurRepository;
 
-	@GetMapping
+	@GetMapping({ "", "/" })
 	public String getAll(Model model) {
 		model.addAttribute("fournisseurs", fournisseurRepository.findAll());
 		return "fournisseurs";

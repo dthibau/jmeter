@@ -1,6 +1,6 @@
 package org.formation.controller.rest;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 
 import org.formation.jwt.TokenProvider;
 import org.springframework.http.HttpHeaders;

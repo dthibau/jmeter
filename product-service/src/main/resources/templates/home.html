@@ -2,9 +2,9 @@
 
 <html xmlns:th="http://www.thymeleaf.org">
 
-<div th:insert="fragments :: header"></div>
+<div th:insert="~{fragments :: header}"></div>
 
-<div th:insert="fragments :: navbar"></div>
+<div th:insert="~{fragments :: navbar}"></div>
 
 <div class="container py-5">
 	<div class="row">
@@ -33,4 +33,4 @@
 	</div>
 </div>
 
-<div th:insert="fragments :: footer"></div>
+<div th:insert="~{fragments :: footer}"></div>

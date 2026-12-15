@@ -1,7 +1,7 @@
 package org.formation.controller.mvc;
 
-import javax.persistence.EntityNotFoundException;
-import javax.validation.Valid;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.Valid;
 
 import org.formation.model.Fournisseur;
 import org.formation.model.FournisseurRepository;
@@ -25,7 +25,9 @@ public class ProduitController {
 	@Autowired
 	FournisseurRepository fournisseurRepository;
 
-	@RequestMapping
+	// "/" : le formulaire de recherche poste sur /produits/ (Spring 6 ne fait plus
+	// correspondre automatiquement le slash final)
+	@RequestMapping({ "", "/" })
 	public String findProduits(@RequestParam(value = "fournisseurId", required = false) Long fournisseurId,
 			Model model) {
 		model.addAttribute("fournisseurs", fournisseurRepository.findAll());

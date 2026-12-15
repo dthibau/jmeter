@@ -1,6 +1,6 @@
 # product-service (projet fil rouge)
 
-Application Spring Boot (2.7) / H2 : API REST de gestion de produits et de fournisseurs,
+Application Spring Boot (3.5) / H2 : API REST de gestion de produits et de fournisseurs,
 avec une IHM Web Thymeleaf. Les sources ont été reconstituées à partir des jars utilisés
 dans les TPs (`TPs/*/product-service.jar`).
 
@@ -19,7 +19,7 @@ mvn package
 java -jar target/product-service.jar
 ```
 
-JDK 8 minimum (testé avec JDK 21).
+JDK 17 minimum (testé avec JDK 21).
 
 ## Points d'entrée
 
