@@ -2,7 +2,6 @@ package org.formation.controller.rest;
 
 import javax.validation.Valid;
 
-import org.formation.jwt.JWTConfigurer;
 import org.formation.jwt.TokenProvider;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -43,7 +42,7 @@ public class UserJWTController {
 		SecurityContextHolder.getContext().setAuthentication(authentication);
 		String jwt = tokenProvider.createToken(authentication, true);
 		HttpHeaders httpHeaders = new HttpHeaders();
-		httpHeaders.add(JWTConfigurer.AUTHORIZATION_HEADER, "Bearer " + jwt);
+		httpHeaders.add(HttpHeaders.AUTHORIZATION, "Bearer " + jwt);
 		return new ResponseEntity<>(new JWTToken(jwt), httpHeaders, HttpStatus.OK);
 	}
 
