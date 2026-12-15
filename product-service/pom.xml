@@ -19,6 +19,9 @@
 		<java.version>17</java.version>
 		<jjwt.version>0.12.6</jjwt.version>
 		<springdoc.version>3.3.0</springdoc.version>
+		<!-- Surchargés par le profil sans-securite (cf. application.yml) -->
+		<appli.security.enabled>true</appli.security.enabled>
+		<appli.show-sql>false</appli.show-sql>
 	</properties>
 
 	<dependencies>
@@ -131,5 +134,16 @@
 			</plugin>
 		</plugins>
 	</build>
+
+	<profiles>
+		<!-- Version sans sécurité, utilisée par les premiers TPs : mvn package -Psans-securite -->
+		<profile>
+			<id>sans-securite</id>
+			<properties>
+				<appli.security.enabled>false</appli.security.enabled>
+				<appli.show-sql>true</appli.show-sql>
+			</properties>
+		</profile>
+	</profiles>
 
 </project>

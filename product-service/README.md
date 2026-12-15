@@ -30,6 +30,15 @@ mvn package
 java -jar target/product-service.jar
 ```
 
+Version sans sécurité (TPs 1 à 3 : aucune authentification, requêtes SQL affichées) :
+
+```bash
+mvn package -Psans-securite
+```
+
+Jars des TPs : `TPs/1_PremierTestPlan` = profil `sans-securite`, `TPs/4_Variabilisation` et
+`TPs/5_TestDeCharge` = version par défaut (sécurisée).
+
 JDK 17 minimum (testé avec JDK 21).
 
 ## Points d'entrée
