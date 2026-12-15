@@ -22,10 +22,8 @@ public class FournisseurRestController {
 	@Autowired
 	FournisseurRepository fournisseurRepository;
 
-	// NB : reproduit tel quel depuis le jar d'origine : le nom de la variable de
-	// chemin ("fournisseur") ne correspond pas au template ("{reference}").
 	@GetMapping("{reference}")
-	public Fournisseur findByReference(@PathVariable("fournisseur") String reference) {
+	public Fournisseur findByReference(@PathVariable("reference") String reference) {
 		return fournisseurRepository.findByReference(reference)
 				.orElseThrow(() -> new EntityNotFoundException("Fournissseur inconnu :" + reference));
 	}

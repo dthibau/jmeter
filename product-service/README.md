@@ -32,8 +32,3 @@ JDK 8 minimum. Le pom fixe `lombok.version` à 1.18.30 pour compiler avec un JDK
   - `GET /api/fournisseurs/{reference}`, `POST /api/fournisseurs`
   - Appels authentifiés : en-tête `Authorization: Bearer <id_token>`
 - Actuator : http://localhost:8080/actuator
-
-## Bogue connu (repris tel quel de l'original)
-
-`GET /api/fournisseurs/{reference}` : le `@PathVariable("fournisseur")` ne correspond pas
-au template `{reference}`, d'où une erreur 500.
