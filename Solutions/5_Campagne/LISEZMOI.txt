@@ -1,0 +1,41 @@
+Atelier 5 - Campagne de tests de charge - Corrigé formateur
+
+Contenu
+  TP5.jmx               plan de test, construit à partir de la solution du TP4 (Variables.jmx)
+  proprietes/           configuration du rapport + un fichier par type de tir (solution du 5.1)
+Ne pas distribuer les fichiers de tir avant que les stagiaires aient rédigé leur plan de test.
+
+Installation
+  Placer users.csv (TP4) à côté de TP5.jmx, et lancer les commandes depuis ce répertoire
+  (les fichiers erreurs-web.jtl et erreurs-rest.jtl y sont créés).
+
+Commande type
+  jmeter -n -t TP5.jmx -q proprietes/rapport.properties -q proprietes/tir-<type>.properties \
+         -l resultats/<type>.jtl -e -o rapports/<type>
+
+Propriétés lues par TP5.jmx (élément "Variables globales", valeur par défaut entre parenthèses)
+  SERVEUR (localhost), PORT (8080)
+  NB_WEB (5), NB_REST (1), NB_ITERATIONS (-1 = infini, le tir s'arrête au bout de DUREE)
+  RAMPUP (10), DUREE (120)             montée en charge et durée des groupes d'unités, en secondes
+  THINK_OFFSET (10000), THINK_DEVIATION (2500)   compteur gaussien du groupe Web, en ms
+  REST_DEBIT (60)                      compteur de débit constant du groupe REST, échantillons/min
+  TAUX_AJOUT (20.0)                    pourcentage d'itérations REST qui ajoutent un produit
+
+Différences avec Variables.jmx (TP4)
+  - Paramètres HTTP par défaut : ${SERVER} et ${PORT} au lieu de localhost/8080 en dur
+  - Compteur uniforme du plan de test supprimé : compteur gaussien dans le groupe Web,
+    compteur de débit constant (partagé dans le groupe) dans le groupe REST
+  - Groupes d'unités : ramp-up ${RAMPUP}, programmateur de démarrage avec durée ${DUREE}
+  - REST : jeton obtenu une seule fois par thread (contrôleur Exécution unique)
+  - Échantillons REST préfixés "REST - " (APDEX par transaction), doublon de libellé Web renommé
+    PRODUITS-PAR-FOURNISSEUR, chemin /produits/edit corrigé (slash initial)
+  - Chemins absolus remplacés : users.csv, erreurs-web.jtl, erreurs-rest.jtl
+  - Récepteurs de validation du groupe REST désactivés ; enregistreur d'erreurs REST ajouté
+  - Nouveau groupe Monitoring : /actuator/metrics toutes les 10 s -> JVM_MEMORY, DB_CONNECTIONS
+
+Points à vérifier sur un tir de référence (TP5.jmx n'a pas pu être exécuté lors de sa préparation)
+  - /actuator/metrics/jvm.memory.used et /actuator/metrics/hikaricp.connections.active répondent
+    sans authentification ; sinon, adapter la sécurité de l'application ou les échantillons Monitoring
+  - les graphiques personnalisés Mémoire JVM et Connexions BD se génèrent (seuls les échantillons
+    Monitoring portent une valeur pour ces variables)
+  - le débit REST mesuré correspond à REST_DEBIT
