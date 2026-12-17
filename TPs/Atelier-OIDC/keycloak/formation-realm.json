@@ -1,0 +1,29 @@
+{
+  "realm": "formation",
+  "enabled": true,
+  "sslRequired": "none",
+  "accessTokenLifespan": 300,
+  "clients": [
+    {
+      "clientId": "jmeter-web",
+      "name": "Client de l'atelier JMeter",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": ["http://localhost:8080/*"],
+      "webOrigins": ["+"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    }
+  ],
+  "users": [
+    { "username": "user1", "enabled": true, "email": "user1@formation.local", "emailVerified": true, "firstName": "Utilisateur", "lastName": "Un",
+      "credentials": [ { "type": "password", "value": "jmeter", "temporary": false } ] },
+    { "username": "user2", "enabled": true, "email": "user2@formation.local", "emailVerified": true, "firstName": "Utilisateur", "lastName": "Deux",
+      "credentials": [ { "type": "password", "value": "jmeter", "temporary": false } ] },
+    { "username": "user3", "enabled": true, "email": "user3@formation.local", "emailVerified": true, "firstName": "Utilisateur", "lastName": "Trois",
+      "credentials": [ { "type": "password", "value": "jmeter", "temporary": false } ] }
+  ]
+}
