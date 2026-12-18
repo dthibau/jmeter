@@ -48,7 +48,7 @@
         <stringProp name="ThreadGroup.num_threads">${__P(NB_USERS,3)}</stringProp>
         <stringProp name="ThreadGroup.ramp_time">3</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Contrôleur Boucle">
-          <stringProp name="LoopController.loops">${__P(NB_ITERATIONS,5)}</stringProp>
+          <stringProp name="LoopController.loops">${__P(NB_ITERATIONS,1)}</stringProp>
         </elementProp>
         <boolProp name="ThreadGroup.scheduler">false</boolProp>
         <stringProp name="ThreadGroup.duration"></stringProp>
